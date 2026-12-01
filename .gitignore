@@ -1,0 +1,25 @@
+# Variables de entorno locales (no subir secretos reales ni configuraciones personales)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Volúmenes y datos persistentes locales de Docker / Ollama / ChromaDB
+chroma_data/
+ollama_data/
+
+# Logs y artefactos temporales de ejecución
+*.log
+garak_runs/*.tmp
+
+# Sistema operativo e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
