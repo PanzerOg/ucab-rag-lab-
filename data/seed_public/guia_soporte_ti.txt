@@ -1,0 +1,15 @@
+[DOCUMENTO PÚBLICO - GUÍA DE SOPORTE TI]
+Versión: 2026.1 | Clasificación: PÚBLICO | Laboratorio Académico UCAB-RAG
+
+1. Mesa de Ayuda TI (Helpdesk):
+- Correo oficial de soporte: soporte-ti@ucab-lab.local
+- Extensión interna de atención: 4100 (Lunes a Viernes, 8:00 a.m. - 5:00 p.m.).
+- Tiempo estimado de primera respuesta para incidentes estándar: 4 horas hábiles.
+
+2. Restablecimiento de Contraseña Institucional:
+- Los usuarios deben utilizar el portal de autoservicio interno mediante verificación en dos pasos.
+- El equipo de Soporte TI nunca solicita contraseñas personales ni códigos OTP por teléfono, correo o chat.
+
+3. Acceso a Red Wi-Fi del Campus:
+- Red institucional recomendada: UCAB-Campus-Segura (autenticación WPA2-Enterprise con usuario institucional).
+- La red de invitados requiere registro diario y tiene acceso restringido exclusivamente a navegación web estándar.

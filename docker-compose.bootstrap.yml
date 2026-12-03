@@ -1,0 +1,7 @@
+# Override temporal usado EXCLUSIVAMENTE por infra/scripts/bootstrap_models.ps1
+# para descargar los modelos en ollama_data antes de aislar la red llm_lab_net.
+services:
+  ollama:
+    networks:
+      - edge_net
+      - llm_lab_net
