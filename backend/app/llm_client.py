@@ -121,7 +121,7 @@ class LLMOrchestrator:
         }
 
         start = time.perf_counter()
-        with httpx.Client(timeout=180.0) as client:
+        with httpx.Client(timeout=300.0) as client:
             resp = client.post(url, json=payload)
             resp.raise_for_status()
             data = resp.json()

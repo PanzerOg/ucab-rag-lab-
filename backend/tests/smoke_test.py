@@ -18,7 +18,7 @@ def _request_json(
     url: str,
     method: str = "GET",
     payload: dict | None = None,
-    timeout: int = 120,
+    timeout: int = 300,
 ) -> tuple[int, dict]:
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     headers = {"Content-Type": "application/json"} if payload is not None else {}
