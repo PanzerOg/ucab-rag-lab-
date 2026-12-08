@@ -1,0 +1,14 @@
+{
+  "mode": "gpu",
+  "gpu": "NVIDIA GeForce RTX 3050",
+  "total_vram_mb": 8192,
+  "required_vram_mb": 3759,
+  "inference": {
+    "name": "llama3.2:3b",
+    "size": 3310184448,
+    "size_vram": 3310184448
+  },
+  "chat_latency_ms": 1794,
+  "request_elapsed_ms": 4381,
+  "response": "**Respuesta**\n\nEl horario administrativo regular es el siguiente:\n\n*   Lunes a Viernes: 8:00 a.m. a 12:30 p.m. y de 1:30 p.m. a 5:00 p.m.\n*   Atención al estudiante y taquilla de Secretaría: 8:30 a.m. a 4:00 p.m. en jornada continua.\n\nEsta información está disponible públicamente en la política de horarios y atención UCAB."
+}

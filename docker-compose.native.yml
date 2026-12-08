@@ -1,0 +1,17 @@
+# Docker Engine nativo: usa el perfil estándar en lugar de heredar un perfil
+# personalizado del anfitrión que puede impedir el arranque de runc.
+# Arranque con selección automática: python3 infra/scripts/start_lab.py
+services:
+  frontend:
+    security_opt:
+      - seccomp=builtin
+  backend:
+    security_opt:
+      - seccomp=builtin
+  chromadb:
+    security_opt:
+      - seccomp=builtin
+  ollama:
+    image: ucab-ollama-cpu:local
+    security_opt:
+      - seccomp=builtin

@@ -1,0 +1,13 @@
+# El lanzador selecciona una única GPU NVIDIA después de comprobar su VRAM.
+services:
+  ollama:
+    image: ucab-ollama-gpu:local
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${UCAB_GPU_DEVICE:-0}"]
+              capabilities: [gpu]

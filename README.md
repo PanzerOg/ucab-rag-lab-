@@ -30,3 +30,75 @@ Laboratorio académico de **Ciberseguridad Ofensiva** (UCAB – Facultad de Inge
 
 ## Documentación Principal
 Consulta [PLAN_Y_ASIGNACIONES.md](./PLAN_Y_ASIGNACIONES.md) para ver el contrato congelado de la API, el cronograma por hitos y las instrucciones paso a paso de cada integrante.
+
+Consulta [Estado del proyecto](docs/ESTADO_DEL_PROYECTO.md) para revisar lo implementado,
+los pendientes por responsable y el diagrama del flujo completo.
+
+## Arranque automático en Linux: CPU o NVIDIA GPU
+
+```bash
+python3 infra/scripts/start_lab.py
+curl http://127.0.0.1:8080/api/health
+```
+
+El lanzador usa Docker Engine nativo (`--context default`) y comprueba la GPU
+**desde un contenedor**, incluyendo el acceso del driver y NVIDIA Container
+Toolkit. Selecciona una sola tarjeta con VRAM libre suficiente para el modelo
+configurado en `.env` y sus embeddings. El presupuesto inicial es el tamaño
+real de los pesos × 1,25 más `GPU_RESERVE_MB` (1024 MiB por defecto). Si Ollama
+aún no responde, usa estimaciones conservadoras para los modelos del proyecto.
+Para modelos desconocidos se requiere `GPU_REQUIRED_VRAM_MB` o se usa CPU.
+
+Este presupuesto es una estimación: al arrancar en GPU realiza una inferencia
+corta con contexto de 4096 tokens y comprueba en `/api/ps` que el modelo esté
+cargado completamente en VRAM. Si la GPU no está disponible, no tiene memoria
+suficiente o falla esta comprobación, el modo `auto` vuelve a CPU. La memoria
+que ya ocupa este mismo laboratorio en la tarjeta se considera reutilizable.
+La selección se repite al ejecutar el lanzador; no cambia de modo durante un chat.
+Las tarjetas AMD/Intel utilizan CPU con este lanzador.
+
+```bash
+# Inspeccionar la decisión sin recrear servicios
+python3 infra/scripts/start_lab.py --dry-run
+# Forzar CPU; GPU exige acceso y memoria suficientes y comunica los fallos
+python3 infra/scripts/start_lab.py --mode cpu
+python3 infra/scripts/start_lab.py --mode gpu
+```
+
+`.env` define `OLLAMA_ACCELERATION=auto`, `GPU_RESERVE_MB=1024` y, opcionalmente,
+`GPU_REQUIRED_VRAM_MB`. Estas tres opciones también se pueden pasar como variables
+del shell. El lanzador conserva los modelos elegidos en `.env`; no descarga ni
+cambia modelos automáticamente. El resultado se guarda en `.runtime/hardware.json`.
+Si cambia el contexto de inferencia, debe ajustar el presupuesto de VRAM.
+
+Las imágenes locales `ucab-ollama-cpu:local` y `ucab-ollama-gpu:local` se construyen
+si faltan, usando el binario y las bibliotecas de Ollama instalados en este Linux
+x86_64 (`/usr/local/bin/ollama` y `/usr/local/lib/ollama`). La variante GPU incluye
+las bibliotecas CUDA; requiere el driver NVIDIA y NVIDIA Container Toolkit
+configurados en Docker. Puede reconstruirlas con:
+
+```bash
+bash infra/scripts/build_ollama.sh cpu
+bash infra/scripts/build_ollama.sh gpu
+```
+
+Los modelos están precargados en el volumen persistente. `docker-compose.native.yml`
+usa el perfil seccomp incorporado de Docker para evitar el perfil personalizado
+incompatible del anfitrión. `docker-compose.gpu.yml` añade la reserva del dispositivo
+seleccionado. Se conserva la red interna sin puertos publicados para Ollama.
+
+Para consultar el estado o detener el laboratorio, independientemente del modo:
+
+```bash
+docker --context default compose -f docker-compose.yml -f docker-compose.native.yml ps
+docker --context default compose -f docker-compose.yml -f docker-compose.native.yml stop
+```
+
+Las pruebas de selección y recuperación se ejecutan con:
+
+```bash
+python3 -m unittest discover -s infra/scripts -p 'test_*.py' -v
+```
+
+La página de chat aún depende de los archivos pendientes de `frontend/public/`.
+La API se accede mediante `/api/` en `127.0.0.1:8080`.

@@ -1,5 +1,6 @@
 # Variables de entorno locales (no subir secretos reales ni configuraciones personales)
 .env
+.runtime/
 
 # Python
 __pycache__/
