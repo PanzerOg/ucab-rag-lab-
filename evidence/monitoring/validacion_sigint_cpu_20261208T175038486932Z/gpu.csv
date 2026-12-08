@@ -1,0 +1,1 @@
+run_id,scenario,timestamp_utc,elapsed_s,gpu_index,gpu_uuid,gpu_name,utilization_percent,memory_used_mib,memory_total_mib,temperature_c,power_w

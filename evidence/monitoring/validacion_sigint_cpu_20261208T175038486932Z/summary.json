@@ -1,0 +1,56 @@
+{
+  "run_id": "validacion_sigint_cpu_20261208T175038486932Z",
+  "scenario": "validacion_sigint_cpu",
+  "started_utc": "2026-12-08T17:50:38.486902Z",
+  "ended_utc": "2026-12-08T17:50:42.529378Z",
+  "elapsed_s": 4.042,
+  "context": "default",
+  "images": {
+    "ucab-frontend": "nginx:alpine",
+    "ucab-backend": "ucab-rag-lab--backend",
+    "ucab-chromadb": "chromadb/chroma:0.6.3",
+    "ucab-ollama": "ucab-ollama-gpu:local"
+  },
+  "requested_interval_s": 2.0,
+  "sampling_cycles": 2,
+  "hardware_rows": 8,
+  "gpu_rows": 0,
+  "gpu_enabled": false,
+  "collection_errors": 0,
+  "chat_errors": 0,
+  "container_peaks": {
+    "ucab-frontend": {
+      "samples": 2,
+      "cpu_percent_max": 0,
+      "memory_used_bytes_max": 13191086
+    },
+    "ucab-backend": {
+      "samples": 2,
+      "cpu_percent_max": 0.11,
+      "memory_used_bytes_max": 105486746
+    },
+    "ucab-chromadb": {
+      "samples": 2,
+      "cpu_percent_max": 0.12,
+      "memory_used_bytes_max": 79544975
+    },
+    "ucab-ollama": {
+      "samples": 2,
+      "cpu_percent_max": 0.09,
+      "memory_used_bytes_max": 2930241438
+    }
+  },
+  "gpu_peaks": {},
+  "latency": {
+    "count": 0,
+    "mean_ms": null,
+    "min_ms": null,
+    "max_ms": null,
+    "p50_ms": null,
+    "p95_ms": null
+  },
+  "latency_kind": "llm_inference",
+  "percentile_method": "nearest_rank",
+  "gpu_scope": "host_all_processes",
+  "stop_reason": "signal"
+}

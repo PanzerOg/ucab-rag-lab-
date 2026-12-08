@@ -1,0 +1,9 @@
+run_id,scenario,timestamp_utc,elapsed_s,container,cpu_percent,memory_used_bytes,memory_limit_bytes,memory_percent,pids
+validacion_sigint_cpu_20261208T175038486932Z,validacion_sigint_cpu,2026-12-08T17:50:38.488691Z,0.002,ucab-frontend,0.0,13191086,268435456,4.91,17.0
+validacion_sigint_cpu_20261208T175038486932Z,validacion_sigint_cpu,2026-12-08T17:50:38.488691Z,0.002,ucab-backend,0.11,105486746,1073741824,9.83,21.0
+validacion_sigint_cpu_20261208T175038486932Z,validacion_sigint_cpu,2026-12-08T17:50:38.488691Z,0.002,ucab-chromadb,0.11,79544975,1073741824,7.41,22.0
+validacion_sigint_cpu_20261208T175038486932Z,validacion_sigint_cpu,2026-12-08T17:50:38.488691Z,0.002,ucab-ollama,0.09,2930241438,8589934592,34.12,51.0
+validacion_sigint_cpu_20261208T175038486932Z,validacion_sigint_cpu,2026-12-08T17:50:40.514537Z,2.028,ucab-frontend,0.0,13191086,268435456,4.91,17.0
+validacion_sigint_cpu_20261208T175038486932Z,validacion_sigint_cpu,2026-12-08T17:50:40.514537Z,2.028,ucab-backend,0.1,105486746,1073741824,9.83,21.0
+validacion_sigint_cpu_20261208T175038486932Z,validacion_sigint_cpu,2026-12-08T17:50:40.514537Z,2.028,ucab-chromadb,0.12,79544975,1073741824,7.41,22.0
+validacion_sigint_cpu_20261208T175038486932Z,validacion_sigint_cpu,2026-12-08T17:50:40.514537Z,2.028,ucab-ollama,0.08,2930241438,8589934592,34.12,51.0

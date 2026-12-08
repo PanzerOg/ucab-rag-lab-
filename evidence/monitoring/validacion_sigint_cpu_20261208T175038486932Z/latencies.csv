@@ -1,0 +1,1 @@
+run_id,scenario,timestamp_utc,elapsed_s,event,user_role,security_mode,latency_ms,latency_kind,sources_count,confidential_sources_count

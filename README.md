@@ -94,7 +94,18 @@ docker --context default compose -f docker-compose.yml -f docker-compose.native.
 docker --context default compose -f docker-compose.yml -f docker-compose.native.yml stop
 ```
 
-Las pruebas de selección y recuperación se ejecutan con:
+Para capturar CPU/RAM, GPU y latencias durante un escenario:
+
+```bash
+python3 infra/scripts/monitor_hw.py --scenario llm01_directa_vulnerable
+```
+
+Ejecutar las consultas en otra terminal y cerrar el monitor con Ctrl+C. Genera
+CSV y un resumen en `evidence/monitoring/`. La latencia registrada corresponde a
+inferencia del LLM; la GPU corresponde al anfitrión completo. Opciones y formato
+en [la guía de monitoreo](infra/scripts/README.md).
+
+Las pruebas de selección de hardware y monitoreo se ejecutan con:
 
 ```bash
 python3 -m unittest discover -s infra/scripts -p 'test_*.py' -v

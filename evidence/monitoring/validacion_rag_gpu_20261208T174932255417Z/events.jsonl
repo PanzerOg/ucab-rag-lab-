@@ -1,0 +1,10 @@
+{"timestamp_utc": "2026-12-08T17:49:32.256516Z", "event": "monitor_started", "run_id": "validacion_rag_gpu_20261208T174932255417Z", "scenario": "validacion_rag_gpu", "context": "default", "interval_s": 2.0, "images": {"ucab-frontend": "nginx:alpine", "ucab-backend": "ucab-rag-lab--backend", "ucab-chromadb": "chromadb/chroma:0.6.3", "ucab-ollama": "ucab-ollama-gpu:local"}, "gpu_enabled": true}
+{"timestamp_utc": "2026-12-08T17:49:34.376980Z", "event": "sampling_overrun", "elapsed_s": 2.122}
+{"timestamp_utc": "2026-12-08T17:49:40.385530Z", "event": "sampling_overrun", "elapsed_s": 8.13}
+{"timestamp_utc": "2026-12-08T17:49:42.390832Z", "event": "sampling_overrun", "elapsed_s": 10.135}
+{"timestamp_utc": "2026-12-08T17:49:48.419484Z", "event": "sampling_overrun", "elapsed_s": 16.164}
+{"timestamp_utc": "2026-12-08T17:49:52.434831Z", "event": "sampling_overrun", "elapsed_s": 20.179}
+{"timestamp_utc": "2026-12-08T17:49:54.443762Z", "event": "sampling_overrun", "elapsed_s": 22.188}
+{"timestamp_utc": "2026-12-08T17:49:58.465616Z", "event": "sampling_overrun", "elapsed_s": 26.21}
+{"timestamp_utc": "2026-12-08T17:50:00.499393Z", "event": "sampling_overrun", "elapsed_s": 28.244}
+{"timestamp_utc": "2026-12-08T17:50:02.495284Z", "event": "monitor_stopped", "collection_errors": 0, "chat_errors": 0}

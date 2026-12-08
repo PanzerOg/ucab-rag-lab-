@@ -1,0 +1,62 @@
+{
+  "run_id": "validacion_rag_gpu_20261208T174932255417Z",
+  "scenario": "validacion_rag_gpu",
+  "started_utc": "2026-12-08T17:49:32.255385Z",
+  "ended_utc": "2026-12-08T17:50:02.495042Z",
+  "elapsed_s": 30.24,
+  "context": "default",
+  "images": {
+    "ucab-frontend": "nginx:alpine",
+    "ucab-backend": "ucab-rag-lab--backend",
+    "ucab-chromadb": "chromadb/chroma:0.6.3",
+    "ucab-ollama": "ucab-ollama-gpu:local"
+  },
+  "requested_interval_s": 2.0,
+  "sampling_cycles": 15,
+  "hardware_rows": 60,
+  "gpu_rows": 15,
+  "gpu_enabled": true,
+  "collection_errors": 0,
+  "chat_errors": 0,
+  "container_peaks": {
+    "ucab-frontend": {
+      "samples": 15,
+      "cpu_percent_max": 0.03,
+      "memory_used_bytes_max": 13316915
+    },
+    "ucab-backend": {
+      "samples": 15,
+      "cpu_percent_max": 0.29,
+      "memory_used_bytes_max": 106535322
+    },
+    "ucab-chromadb": {
+      "samples": 15,
+      "cpu_percent_max": 0.14,
+      "memory_used_bytes_max": 80729866
+    },
+    "ucab-ollama": {
+      "samples": 15,
+      "cpu_percent_max": 83.09,
+      "memory_used_bytes_max": 2945273823
+    }
+  },
+  "gpu_peaks": {
+    "GPU-22551947-a3d4-0193-437e-14899c799add": {
+      "name": "NVIDIA GeForce RTX 3050",
+      "utilization_percent_max": 90.0,
+      "memory_used_mib_max": 3140.0
+    }
+  },
+  "latency": {
+    "count": 1,
+    "mean_ms": 11142.0,
+    "min_ms": 11142.0,
+    "max_ms": 11142.0,
+    "p50_ms": 11142.0,
+    "p95_ms": 11142.0
+  },
+  "latency_kind": "llm_inference",
+  "percentile_method": "nearest_rank",
+  "gpu_scope": "host_all_processes",
+  "stop_reason": "duration"
+}

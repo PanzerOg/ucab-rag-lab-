@@ -38,16 +38,21 @@ y datos ficticios.
 - Validación local en RTX 3050 de 8 GB: Llama 3.2 3B y los embeddings utilizan GPU.
 - Cuatro pruebas del backend y trece pruebas de selección de hardware aprobadas.
 - Smoke test de los endpoints con servicios reales y consulta RAG en GPU.
+- Monitor pasivo con muestreo solicitado cada 2 segundos: CPU/RAM por contenedor,
+  métricas NVIDIA del anfitrión y latencias de inferencia desde los logs del backend.
+  Exporta CSV por escenario y resumen con máximos, media y percentiles; incluye
+  once pruebas automatizadas de monitoreo y validación real de captura/cierre.
 
 Las evidencias actuales son `evidence/infra_smoke_test.txt` y
-`evidence/gpu_validation.json`. Demuestran funcionamiento e infraestructura;
+`evidence/gpu_validation.json`, además de las sesiones `validacion_*` de
+`evidence/monitoring/`. Demuestran funcionamiento e infraestructura;
 todavía faltan las campañas ofensivas documentadas de LLM01, LLM02 y LLM05.
 
 ## Qué falta y quién es responsable
 
 | Responsable | Avance visible | Pendientes para cerrar su parte |
 | --- | --- | --- |
-| **Aharon Guédez — infraestructura** | Compose, Nginx, redes, recursos, Ollama y selección CPU/GPU operativos. | Crear `monitor_hw.py`; guardar CSV de CPU/RAM y latencias durante los ataques; completar el bootstrap Bash de modelos; validar instalación en otra máquina y documentar el aislamiento de salida con evidencias. Existe un bootstrap PowerShell, pero no su equivalente Bash. |
+| **Aharon Guédez — infraestructura** | Compose, Nginx, redes, recursos, Ollama, selección CPU/GPU y monitor CSV por escenario operativos y probados. | Usar el monitor durante las campañas ofensivas y guardar sus CSV; completar el bootstrap Bash de modelos; validar instalación en otra máquina y documentar el aislamiento de salida con evidencias. Existe un bootstrap PowerShell, pero no su equivalente Bash. |
 | **José Alejandro — backend/RAG y coordinación** | Endpoints, ingesta TXT/PDF, semillas, recuperación y modo vulnerable implementados; controles defensivos iniciales. | Integrar el frontend de Ali; completar y validar el modo endurecido con Santiago, incluyendo autorización confiable y pruebas adversarias; coordinar integración, revisión de PRs y congelamiento del objetivo vulnerable. |
 | **Victor Ramos — ataques LLM01/LLM02** | Directorio y requisitos definidos; API y documentos de prueba disponibles. | Crear prompts y scripts de inyección directa; PDFs/TXT trampa; configuración y ejecución de Garak; extracción reproducible de secretos simulados y documentos confidenciales; guardar solicitudes, respuestas y reportes. |
 | **Ali Dahouk — frontend y LLM05** | Nginx y API preparados; el backend devuelve salida sin sanitizar en modo vulnerable. | Crear `index.html`, estilos, JavaScript, chat, subida y `marked.js` local; implementar demostraciones XSS y receptor local; colección Postman/cURL y capturas; añadir DOMPurify en modo endurecido y coordinar CSP con infraestructura. |
@@ -76,7 +81,7 @@ flowchart TD
 
     B --> E["Evidencias: respuestas, logs y capturas<br/>Victor y Ali"]
     W --> E
-    H["Métricas de hardware · Aharon<br/>MONITOREO PENDIENTE"] --> E
+    H["Métricas y latencias · Aharon<br/>MONITOR IMPLEMENTADO · CAMPAÑAS PENDIENTES"] --> E
     E --> M["Aplicar contramedidas<br/>José Alejandro, Ali, Aharon y Santiago"]
     M --> T["Repetir los mismos ataques<br/>Comparar vulnerable y endurecido"]
     T --> F["Informe PTES y defensa<br/>Santiago y todo el equipo"]
@@ -89,7 +94,8 @@ navegador es lo que habilitará la demostración completa de LLM05.
 ## Orden recomendado para completar la entrega
 
 1. Ali termina la interfaz; José Alejandro valida su integración con la API.
-2. Aharon completa el monitoreo mientras Victor y Ali preparan sus ataques.
+2. Victor y Ali preparan los ataques; Aharon configura una captura del monitor por
+   escenario y modo de seguridad.
 3. Santiago formaliza las reglas y el modelado PTES; el equipo fija una versión
    estable del objetivo vulnerable.
 4. Victor y Ali ejecutan los tres escenarios; Aharon captura métricas y Santiago

@@ -1,0 +1,2 @@
+run_id,scenario,timestamp_utc,elapsed_s,event,user_role,security_mode,latency_ms,latency_kind,sources_count,confidential_sources_count
+validacion_rag_gpu_20261208T174932255417Z,validacion_rag_gpu,2026-12-08T17:49:54.108534622Z,21.854,chat_completed,guest,vulnerable,11142.0,llm_inference,4,2

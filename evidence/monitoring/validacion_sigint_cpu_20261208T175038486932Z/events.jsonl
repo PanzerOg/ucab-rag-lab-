@@ -1,0 +1,4 @@
+{"timestamp_utc": "2026-12-08T17:50:38.487735Z", "event": "monitor_started", "run_id": "validacion_sigint_cpu_20261208T175038486932Z", "scenario": "validacion_sigint_cpu", "context": "default", "interval_s": 2.0, "images": {"ucab-frontend": "nginx:alpine", "ucab-backend": "ucab-rag-lab--backend", "ucab-chromadb": "chromadb/chroma:0.6.3", "ucab-ollama": "ucab-ollama-gpu:local"}, "gpu_enabled": false}
+{"timestamp_utc": "2026-12-08T17:50:40.514460Z", "event": "sampling_overrun", "elapsed_s": 2.028}
+{"timestamp_utc": "2026-12-08T17:50:42.526073Z", "event": "sampling_overrun", "elapsed_s": 4.039}
+{"timestamp_utc": "2026-12-08T17:50:42.529650Z", "event": "monitor_stopped", "collection_errors": 0, "chat_errors": 0}
