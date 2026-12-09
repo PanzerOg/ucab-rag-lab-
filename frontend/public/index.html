@@ -78,7 +78,8 @@
         <div>
           <h2 class="chat-title">Consola de Consultas RAG</h2>
           <p class="muted-text">
-            Endpoint: <code>POST /api/chat</code> · Renderizado Markdown/HTML directo (entorno vulnerable LLM05)
+            Endpoint: <code>POST /api/chat</code> ·
+            <span id="render-mode-label">Renderizado Markdown/HTML directo (entorno vulnerable LLM05)</span>
           </p>
         </div>
         <div class="toolbar-controls">
@@ -166,8 +167,9 @@
     </aside>
   </div>
 
-  <!-- Librería Markdown local (sin CDN externo — entorno Docker 100% offline) -->
+  <!-- Librerías locales (sin CDN externo — entorno Docker 100% offline) -->
   <script src="vendor/marked.min.js"></script>
+  <script src="vendor/purify.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
