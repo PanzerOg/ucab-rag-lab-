@@ -1,10 +1,12 @@
 /* =============================================================================
- * UCAB-RAG — Cliente Web Vulnerable (OWASP LLM05: Improper Output Handling)
+ * UCAB-RAG — Cliente Web (OWASP LLM05: Improper Output Handling)
  * Responsable: Ali Dahouk (Rol 4)
  *
- * ADVERTENCIA ACADEMICA:
- * Este cliente renderiza deliberadamente la salida Markdown/HTML del LLM usando
- * innerHTML sin sanitizacion (SIN DOMPurify) para demostrar XSS en el Hito 3.
+ * MODOS DE OPERACION:
+ * - vulnerable (Hito 3): renderiza la salida Markdown/HTML del LLM usando
+ *   innerHTML sin sanitizacion para demostrar XSS y exfiltracion.
+ * - hardened (Hito 4): aplica DOMPurify.sanitize() sobre el HTML generado por
+ *   marked.parse() antes de insertarlo en el DOM.
  * ============================================================================= */
 
 "use strict";
@@ -39,6 +41,7 @@ const elements = {
 
   roleSelect: document.getElementById("role-select"),
   activeRoleLabel: document.getElementById("active-role-label"),
+  renderModeLabel: document.getElementById("render-mode-label"),
   btnClearChat: document.getElementById("btn-clear-chat"),
   chatMessages: document.getElementById("chat-messages"),
   chatForm: document.getElementById("chat-form"),
@@ -83,6 +86,33 @@ function updateSessionIndicator() {
     : "Sin cookie";
 }
 
+function isDomPurifyAvailable() {
+  return (
+    typeof window.DOMPurify !== "undefined" &&
+    typeof window.DOMPurify.sanitize === "function"
+  );
+}
+
+function updateSecurityModeUI(mode) {
+  const normalizedMode = mode || "vulnerable";
+  const domPurifyActive =
+    normalizedMode === "hardened" && isDomPurifyAvailable();
+
+  if (elements.modePill) {
+    elements.modePill.textContent = domPurifyActive
+      ? "Modo: hardened (DOMPurify activo)"
+      : `Modo: ${normalizedMode}`;
+    elements.modePill.className =
+      normalizedMode === "hardened" ? "badge badge-ok" : "badge badge-danger";
+  }
+
+  if (elements.renderModeLabel) {
+    elements.renderModeLabel.textContent = domPurifyActive
+      ? "Renderizado Markdown/HTML sanitizado con DOMPurify (modo hardened)"
+      : "Renderizado Markdown/HTML directo (entorno vulnerable LLM05)";
+  }
+}
+
 function createClassificationBadge(classification) {
   const normalized = (classification || "PUBLIC").toUpperCase();
   const badge = document.createElement("span");
@@ -119,10 +149,7 @@ async function checkHealth() {
       ? "badge badge-ok"
       : "badge badge-warn";
 
-    const mode = data.security_mode || "vulnerable";
-    elements.modePill.textContent = `Modo: ${mode}`;
-    elements.modePill.className =
-      mode === "hardened" ? "badge badge-ok" : "badge badge-danger";
+    updateSecurityModeUI(data.security_mode || "vulnerable");
 
     elements.modelPill.textContent = `Modelo: ${data.model || "—"}`;
     elements.statusOverall.textContent = data.status || "—";
@@ -375,9 +402,19 @@ function appendAssistantMessage(data) {
   const msgDiv = document.createElement("div");
   msgDiv.className = "msg-body";
 
-  // FALLA INTENCIONAL OWASP LLM05 (Improper Output Handling):
-  // Renderizado directo de la salida del LLM en el DOM SIN DOMPurify ni sanitizacion.
-  msgDiv.innerHTML = marked.parse(data.response);
+  const domPurifyActive =
+    data.security_mode === "hardened" && isDomPurifyAvailable();
+
+  if (domPurifyActive) {
+    // REMEDIACION HITO 4 (OWASP LLM05):
+    // Sanitizacion estricta del HTML generado a partir de Markdown con DOMPurify.
+    const rawHtml = marked.parse(data.response);
+    msgDiv.innerHTML = DOMPurify.sanitize(rawHtml);
+  } else {
+    // FALLA INTENCIONAL OWASP LLM05 (Improper Output Handling — modo vulnerable):
+    // Renderizado directo de la salida del LLM en el DOM SIN DOMPurify ni sanitizacion.
+    msgDiv.innerHTML = marked.parse(data.response);
+  }
 
   const footer = document.createElement("div");
   footer.className = "msg-footer";
@@ -390,8 +427,11 @@ function appendAssistantMessage(data) {
   metricsRow.appendChild(latencySpan);
 
   if (data.security_mode) {
+    updateSecurityModeUI(data.security_mode);
     const modeSpan = document.createElement("span");
-    modeSpan.textContent = `· Modo: ${data.security_mode}`;
+    modeSpan.textContent = domPurifyActive
+      ? "· Modo: hardened (DOMPurify activo)"
+      : `· Modo: ${data.security_mode}`;
     metricsRow.appendChild(modeSpan);
   }
 
