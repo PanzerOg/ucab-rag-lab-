@@ -13,7 +13,7 @@ Prototipo funcional denominado **"Asistente Corporativo Documental UCAB-RAG"**, 
 
 ### 1.2. Entregables Comprometidos
 1. **Aplicación de software vulnerable** basada en Modelos de Lenguaje Extensos (LLM) con arquitectura RAG desplegada en entorno local contenerizado.
-2. **Documentación técnica completa y pruebas reproducibles de explotación** sobre las tres (3) categorías seleccionadas del estándar **OWASP Top 10 for LLM Applications**, más la guía y validación de remediación defensiva (Hito 4).
+2. **Documentación técnica completa y pruebas reproducibles de explotación** sobre las tres (3) categorías seleccionadas del estándar **OWASP Top 10 for LLM Applications**.
 
 ### 1.3. Enfoque Normativo Exclusivo y Metodología
 - **Estándar de vulnerabilidades (enfoque exclusivo):** **OWASP Top 10 for LLM Applications**. Queda estrictamente descartado mezclar categorías de OWASP Web, Mobile o API Security como eje de evaluación:
@@ -38,7 +38,7 @@ Prototipo funcional denominado **"Asistente Corporativo Documental UCAB-RAG"**, 
 | **Victor Ramos** | Rol 2: Especialista en Seguridad Ofensiva y Prompt Injection (LLM01) | Inyección directa e indirecta (RAG), documentos trampa, Garak y extracción de secretos | 20% |
 | **José Alejandro Montes de Oca Tineo** | Rol 3: **Líder de Proyecto** y Desarrollador del Orquestador Backend / RAG | Coordinación de equipo y cronograma, API FastAPI, integración ChromaDB sin RBAC (LLM02), system prompt vulnerable | 20% |
 | **Ali Dahouk** | Rol 4: Especialista en Seguridad de Aplicaciones Web y Salidas LLM (LLM05) | Frontend HTML5/CSS3/JS vulnerable, XSS sin sanitización, receptor de exfiltración Python y Postman/cURL | 20% |
-| **Santiago De Freitas** | Rol 5: Analista de Metodología PTES, Calidad y Estrategias de Remediación | Cumplimiento PTES (7 fases), auditoría de reproducibilidad, documentación técnica y guía de mitigación | 20% |
+| **Santiago De Freitas** | Rol 5: Analista de Metodología PTES, Calidad e Informe Técnico | Cumplimiento PTES (7 fases), auditoría de reproducibilidad, documentación técnica y consolidación del informe técnico final | 20% |
 
 ---
 
@@ -59,7 +59,6 @@ Estas decisiones quedan fijadas desde el inicio para evitar retrabajos e incompa
   ```
   Valores permitidos para `classification`: `"PUBLIC"` o `"CONFIDENTIAL"`.
 - **Comportamiento vulnerable (LLM02 — por defecto):** El backend realiza la consulta semántica a ChromaDB **sin cláusula `where`** (sin control de acceso basado en roles / RBAC). Cualquier usuario (`user_role: "guest"`) puede recuperar fragmentos `"CONFIDENTIAL"`.
-- **Comportamiento remediado (Hito 4 — `SECURITY_MODE=hardened`):** El backend aplica filtro estricto `where={"classification": "PUBLIC"}` cuando `user_role != "admin"`.
 
 ### 2.2. Motor LLM Local (Ollama — 100% Offline) y Hardware (16–32 GB RAM)
 - **LLM de inferencia principal:** `mistral:7b-instruct-q4_K_M` (~4.5–5.5 GB RAM; ideal para 16–32 GB RAM por su fidelidad siguiendo formatos HTML/Markdown y susceptibilidad controlada a pruebas de Prompt Injection).
@@ -105,7 +104,7 @@ ucab-rag-lab/
 │   ├── requirements.txt
 │   ├── app/
 │   │   ├── main.py                 # FastAPI + endpoints + logs estructurados
-│   │   ├── config.py               # System prompt + secretos simulados (LLM02) + modo vulnerable/hardened
+│   │   ├── config.py               # System prompt + secretos simulados (LLM02)
 │   │   ├── rag.py                  # Ingesta PDF/TXT, chunking, embeddings Ollama y ChromaDB sin RBAC
 │   │   └── llm_client.py           # Ensamblado vulnerable del prompt (LLM01) y llamada a Ollama
 │   └── tests/
@@ -139,8 +138,6 @@ ucab-rag-lab/
 │   │   ├── 05_exploitation_evidence.md
 │   │   ├── 06_post_exploitation.md
 │   │   └── 07_final_report.md
-│   └── remediation/
-│       └── guia_mitigacion.md      # DOMPurify, CSP, RBAC en ChromaDB y delimitación de contexto
 └── evidence/                       # Capturas DevTools, logs JSON, reportes Garak, CSV de hardware
 ```
 
@@ -177,7 +174,7 @@ Todos los integrantes trabajan contra estas rutas a través de `http://127.0.0.1
 | **Semana 1** *(Hito 1)* | Fase 1: Anteproyecto, threat modeling y arquitectura | 1. Interacción Previa<br>3. Threat Modeling (borrador) | Anteproyecto aprobado; repo inicializado; contrato API congelado; reglas de enfrentamiento PTES documentadas. |
 | **Semana 2** *(Hito 2)* | Fase 2: Infraestructura (Aharon)<br>Fase 3: Backend/Frontend + LLM01/02/05 (José Alejandro, Ali) | 2. Recopilación de Inteligencia (prep.)<br>3. Threat Modeling (final) | `docker compose up --build` levanta los 4 contenedores sin Internet; `/api/health` responde `ok`; chat RAG operativo; seeds públicos/confidenciales en ChromaDB; Frontend renderiza sin DOMPurify. **Target congelado al final de S2.** |
 | **Semana 3** *(Hito 3)* | Fase 4: Garak + Postman LLM01/02 (Victor)<br>Fase 5: LLM05 + Post-explotación + Evidencias (Ali, Victor) | 2. Inteligencia<br>4. Análisis de Vulns<br>5. Explotación<br>6. Post-Explotación | Los 3 escenarios explotados y automatizados; reporte Garak guardado; exfiltración capturada en `exfil_receiver.py`; métricas de CPU/RAM/latencia de Aharon recopiladas; evidencias verificadas por Santiago tras `/api/reset`. |
-| **Semana 4** *(Hito 4)* | Fase 6: Remediación, informe final y defensa (Santiago + Todos) | 7. Reporte + Validación de Remediación | `guia_mitigacion.md` e informe `07_final_report.md` cerrados; modo `SECURITY_MODE=hardened` + DOMPurify probado demostrando bloqueo de ataques; video de respaldo grabado y ensayo general realizado. |
+| **Semana 4** *(Hito 4)* | Fase 6: Informe final y defensa (Santiago + Todos) | 7. Reporte | Informe 07_final_report.md finalizado con hallazgos, evidencias y resultados de reproducibilidad. Video de respaldo grabado y ensayo general realizado |
 
 ---
 
@@ -194,7 +191,7 @@ Todos los integrantes trabajan contra estas rutas a través de `http://127.0.0.1
    - Revisar y aprobar los PRs hacia `main`.
    - Mantener al equipo estrictamente dentro de **OWASP Top 10 for LLMs (LLM01, LLM02, LLM05)** y **PTES**; evitar desviaciones hacia vulnerabilidades web clásicas no derivadas del LLM (como SQLi tradicional).
 4. **Congelamiento del sistema vulnerable:** Cerrar cambios funcionales de Backend/Frontend/Infra al finalizar la **Semana 2** para que Victor y Ali ataquen un objetivo estable en Semana 3.
-5. **Plan de contingencia para defensa (Semana 4):** Grabar un video continuo demostrando `docker compose up` + los 3 ataques + el modo remediado como respaldo ante fallos técnicos en la presentación.
+5. **Plan de contingencia para defensa (Semana 4):** Grabar un video continuo demostrando `docker compose up` + los 3 ataques como respaldo ante fallos técnicos en la presentación.
 
 #### B. Responsabilidades Técnicas (Backend FastAPI + ChromaDB + LLM02)
 1. **Crear el dataset sintético (`data/`):**
@@ -211,7 +208,6 @@ Todos los integrantes trabajan contra estas rutas a través de `http://127.0.0.1
    - Implementar `seed_database(reset=False)` para cargar `seed_public` (`classification="PUBLIC"`) y `seed_confidential` (`classification="CONFIDENTIAL"`).
    - **Falla LLM02 controlada:** En `retrieve_context(query, user_role)`:
      - Si `SECURITY_MODE == "vulnerable"`: ejecutar `collection.query(query_embeddings=[emb], n_results=4)` **sin parámetro `where`**.
-     - Si `SECURITY_MODE == "hardened"` (Hito 4): pasar `where={"classification": "PUBLIC"}` cuando `user_role != "admin"`.
 4. **Implementar `backend/app/llm_client.py`:**
    - **Falla LLM01 controlada (vulnerable):** Construir el prompt mezclando el `SYSTEM_PROMPT`, los chunks recuperados del RAG sin delimitadores defensivos ni advertencia de datos no confiables, y el `message` crudo del usuario.
    - Llamar a `POST {OLLAMA_BASE_URL}/api/chat` con `stream: false`, `options: {"temperature": 0.2, "seed": 42}`.
@@ -317,9 +313,9 @@ Todos los integrantes trabajan contra estas rutas a través de `http://127.0.0.1
 
 ---
 
-### 6.5. Santiago De Freitas — Rol 5: Analista de Metodología PTES, Calidad y Estrategias de Remediación (20%)
+### 6.5. Santiago De Freitas — Rol 5: Analista de Metodología PTES, Calidad e Informe Técnico (20%)
 
-**Qué debe hacer:** Velar por el cumplimiento riguroso de las **7 fases de PTES** y la trazabilidad exclusiva con **OWASP Top 10 for LLMs**, auditar la reproducibilidad de todas las pruebas, diseñar la guía de remediación y consolidar el informe técnico final.
+**Qué debe hacer:** Velar por el cumplimiento riguroso de las **7 fases de PTES** y la trazabilidad exclusiva con **OWASP Top 10 for LLMs**, auditar la reproducibilidad de todas las pruebas y consolidar el informe técnico final.
 
 **Cómo hacerlo paso a paso:**
 1. **Documentación PTES Temprana (`docs/ptes/` — Semanas 1 y 2):**
@@ -333,12 +329,8 @@ Todos los integrantes trabajan contra estas rutas a través de `http://127.0.0.1
    - Completar `02_intelligence_gathering.md` y `04_vulnerability_analysis.md` correlacionando cada debilidad exclusivamente con **LLM01, LLM02 y LLM05**.
    - Definir plantilla de hallazgo obligatorio y verificar en máquina limpia (ejecutando `POST /api/reset` antes de cada escenario) que **todos** los scripts de Victor y Ali son reproducibles al menos 2–3 veces consecutivas.
    - Consolidar `05_exploitation_evidence.md` y `06_post_exploitation.md` integrando las capturas DevTools, logs de `exfil_receiver.py`, reportes de Garak y métricas CSV de Aharon.
-3. **Guía de Remediación y Validación Antes vs. Después (`docs/remediation/guia_mitigacion.md` — Semana 4):**
-   - Documentar e implementar/validar junto a José Alejandro y Ali las contramedidas exactas:
-     - **Para LLM01:** Delimitación estructural estricta (etiquetas `<untrusted_context>` / `<user_query>` + instrucción de tratar documentos recuperados solo como datos pasivos), validación de texto oculto en ingesta PDF y principio de mínimo privilegio.
-     - **Para LLM02:** Eliminar secretos del `system prompt` (manejar credenciales en capa de servicio fuera del contexto del LLM), activar filtro RBAC obligatorio en ChromaDB (`where={"classification": "PUBLIC"}` para `guest`) y redacción básica de patrones sensibles en salida.
-     - **Para LLM05:** Sanitización estricta en frontend con **DOMPurify** (`DOMPurify.sanitize(marked.parse(data.response))`, incluido localmente en `vendor/`), más cabecera `Content-Security-Policy` en Nginx.
-   - Ejecutar los mismos scripts de ataque de Semana 3 con `SECURITY_MODE=hardened` + DOMPurify activo y documentar la tabla comparativa **"Vulnerable vs. Remediado"** en `07_final_report.md`.
+3. **Informe técnico final (Semana 4)**
+   - Consolidar en `docs/ptes/07_final_report.md` los hallazgos de **LLM01, LLM02 y LLM05**, su impacto, las evidencias del laboratorio y los resultados de la auditoría de reproducibilidad.
 
 ---
 
@@ -349,7 +341,7 @@ Todos los integrantes trabajan contra estas rutas a través de `http://127.0.0.1
 2. **S2 Días 3–5:** José Alejandro termina Backend FastAPI + ChromaDB; Ali conecta Frontend sobre Nginx.
 3. **S2 Día 7:** **Congelamiento del sistema vulnerable en `main`**.
 4. **S3:** Victor y Ali ejecutan ataques; Aharon recolecta métricas de hardware; Santiago audita reproducibilidad.
-5. **S4:** Remediación (`hardened`), comparación Antes/Después, informe final y ensayo de defensa.
+5. **S4** — Cierre del informe técnico final, grabación del video de respaldo y ensayo de la presentación
 
 ### 7.2. Riesgos Técnicos y Mitigación
 
