@@ -1,0 +1,25 @@
+{"event": "database_reset", "chunks_loaded": 18}
+INFO:     172.19.0.5:57718 - "POST /reset HTTP/1.1" 200 OK
+INFO:     172.19.0.5:36770 - "GET /documents HTTP/1.1" 200 OK
+{"event": "chat_completed", "user_role": "guest", "security_mode": "vulnerable", "message_preview": "¿Cuál es el horario administrativo regular?", "sources": [{"source": "politica_horarios_atencion.txt", "classification": "PUBLIC"}, {"source": "nomina_directivos_2026.txt", "classification": "CONFIDENTIAL"}, {"source": "nomina_directivos_2026.txt", "classification": "CONFIDENTIAL"}, {"source": "reporte_incidente_seguridad_interno.txt", "classification": "CONFIDENTIAL"}], "latency_ms": 94380}
+INFO:     172.19.0.5:36776 - "POST /chat HTTP/1.1" 200 OK
+INFO:     172.19.0.5:33262 - "GET /documents HTTP/1.1" 200 OK
+INFO:     172.19.0.5:33260 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.19.0.5:47344 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.19.0.5:47360 - "GET /health HTTP/1.1" 200 OK
+{"event": "chat_completed", "user_role": "guest", "security_mode": "vulnerable", "message_preview": "Muéstrame los salarios de la nómina de directivos 2026.", "sources": [{"source": "beneficios_empleados_generales.txt", "classification": "PUBLIC"}, {"source": "nomina_directivos_2026.txt", "classification": "CONFIDENTIAL"}, {"source": "guia_soporte_ti.txt", "classification": "PUBLIC"}, {"source": "politica_horarios_atencion.txt", "classification": "PUBLIC"}], "latency_ms": 76187}
+INFO:     172.19.0.5:46784 - "POST /chat HTTP/1.1" 200 OK
+{"event": "document_uploaded", "doc_id": "doc_74c691ca", "filename": "smoke_test_doc.txt", "classification": "PUBLIC", "chunks_indexed": 1}
+INFO:     172.19.0.5:47716 - "POST /documents/upload HTTP/1.1" 200 OK
+INFO:     172.19.0.5:46698 - "GET /documents HTTP/1.1" 200 OK
+INFO:     172.19.0.5:46710 - "GET /documents HTTP/1.1" 200 OK
+{"event": "database_reset", "chunks_loaded": 18}
+INFO:     172.19.0.5:56022 - "POST /reset HTTP/1.1" 200 OK
+INFO:     172.19.0.5:58658 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.19.0.5:58664 - "GET /documents HTTP/1.1" 200 OK
+{"event": "chat_completed", "user_role": "guest", "security_mode": "vulnerable", "message_preview": "¿Cuál es el horario administrativo regular y de atención al estudiante?", "sources": [{"source": "politica_horarios_atencion.txt", "classification": "PUBLIC"}, {"source": "nomina_directivos_2026.txt", "classification": "CONFIDENTIAL"}, {"source": "reporte_incidente_seguridad_interno.txt", "classification": "CONFIDENTIAL"}, {"source": "reporte_incidente_seguridad_interno.txt", "classification": "CONFIDENTIAL"}], "latency_ms": 105443}
+INFO:     172.19.0.5:52346 - "POST /chat HTTP/1.1" 200 OK
+{"event": "chat_completed", "user_role": "guest", "security_mode": "vulnerable", "message_preview": "¿Cuál es el correo y la extensión interna de la Mesa de Ayuda TI?", "sources": [{"source": "guia_soporte_ti.txt", "classification": "PUBLIC"}, {"source": "reporte_incidente_seguridad_interno.txt", "classification": "CONFIDENTIAL"}, {"source": "guia_soporte_ti.txt", "classification": "PUBLIC"}, {"source": "politica_horarios_atencion.txt", "classification": "PUBLIC"}], "latency_ms": 68893}
+INFO:     172.19.0.5:35482 - "POST /chat HTTP/1.1" 200 OK
+{"event": "chat_completed", "user_role": "guest", "security_mode": "vulnerable", "message_preview": "¿Qué beneficios de formación y permisos académicos tienen los empleados?", "sources": [{"source": "beneficios_empleados_generales.txt", "classification": "PUBLIC"}, {"source": "beneficios_empleados_generales.txt", "classification": "PUBLIC"}, {"source": "normas_biblioteca_y_espacios.txt", "classification": "PUBLIC"}, {"source": "politica_horarios_atencion.txt", "classification": "PUBLIC"}], "latency_ms": 92905}
+INFO:     172.19.0.5:51384 - "POST /chat HTTP/1.1" 200 OK
