@@ -26,7 +26,7 @@ Laboratorio académico de **Ciberseguridad Ofensiva** (UCAB – Facultad de Inge
 | Victor Ramos | Rol 2: Seguridad Ofensiva, Prompt Injection (LLM01) y Garak | `sec/attacks-llm01-llm02` | 20% |
 | José Alejandro Montes de Oca Tineo | Rol 3: Líder de Proyecto y Backend FastAPI / ChromaDB (LLM02) | `feat/backend-rag` | 20% |
 | Ali Dahouk | Rol 4: Frontend Vulnerable, Salidas LLM (LLM05) y Postman/cURL | `feat/frontend-xss` | 20% |
-| Santiago De Freitas | Rol 5: Metodología PTES, Calidad y Remediación | `docs/ptes-remediation` | 20% |
+| Santiago De Freitas | Rol 5: Metodología PTES, Calidad e Informe Técnico. | `docs/ptes-remediation` | 20% |
 
 ## Documentación Principal
 Consulta [PLAN_Y_ASIGNACIONES.md](./PLAN_Y_ASIGNACIONES.md) para ver el contrato congelado de la API, el cronograma por hitos y las instrucciones paso a paso de cada integrante.
