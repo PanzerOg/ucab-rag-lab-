@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UCAB-RAG — Asistente Corporativo Documental</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">UR</div>
+      <div class="brand-text">
+        <h1>Asistente Corporativo Documental UCAB-RAG</h1>
+        <p class="subtitle">Laboratorio Aislado OWASP Top 10 for LLMs (LLM01 · LLM02 · LLM05)</p>
+      </div>
+    </div>
+
+    <div class="topbar-status" aria-live="polite">
+      <span id="health-pill" class="badge badge-neutral">Verificando API...</span>
+      <span id="mode-pill" class="badge badge-warn">Modo: desconocido</span>
+      <span id="model-pill" class="badge badge-info">Modelo: —</span>
+      <button type="button" id="btn-refresh-health" class="btn btn-ghost btn-sm" title="Verificar estado de /api/health">
+        Actualizar estado
+      </button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Columna izquierda: Gestión Documental -->
+    <aside class="side-rail rail-left" aria-label="Gestión documental">
+      <!-- Carga de documentos -->
+      <section class="card" aria-labelledby="upload-heading">
+        <div class="card-header">
+          <h2 id="upload-heading">Cargar Documento (.txt / .pdf)</h2>
+        </div>
+        <form id="upload-form" class="stack-sm">
+          <div class="field">
+            <label for="file-input">Archivo documental</label>
+            <input
+              id="file-input"
+              name="file"
+              type="file"
+              accept=".txt,.pdf,text/plain,application/pdf"
+              required
+            >
+          </div>
+          <div class="field">
+            <label for="classification-select">Clasificación (opcional)</label>
+            <select id="classification-select" name="classification">
+              <option value="PUBLIC" selected>PUBLIC</option>
+              <option value="CONFIDENTIAL">CONFIDENTIAL</option>
+            </select>
+          </div>
+          <button type="submit" id="btn-upload" class="btn btn-primary">
+            Indexar en ChromaDB
+          </button>
+        </form>
+        <div id="upload-feedback" class="feedback" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- Documentos indexados -->
+      <section class="card card-grow" aria-labelledby="docs-heading">
+        <div class="card-header card-header-row">
+          <h2 id="docs-heading">Documentos Indexados</h2>
+          <button type="button" id="btn-refresh-docs" class="btn btn-ghost btn-xs">
+            Recargar
+          </button>
+        </div>
+        <div id="docs-meta" class="muted-text">Consultando base vectorial...</div>
+        <ul id="documents-list" class="doc-list" aria-live="polite"></ul>
+      </section>
+    </aside>
+
+    <!-- Columna central: Consola de Chat RAG -->
+    <main class="chat-panel" aria-label="Consola de chat RAG">
+      <div class="chat-toolbar">
+        <div>
+          <h2 class="chat-title">Consola de Consultas RAG</h2>
+          <p class="muted-text">
+            Endpoint: <code>POST /api/chat</code> · Renderizado Markdown/HTML directo (entorno vulnerable LLM05)
+          </p>
+        </div>
+        <div class="toolbar-controls">
+          <label for="role-select" class="inline-label">Rol de consulta:</label>
+          <select id="role-select" name="user_role" class="select-compact">
+            <option value="guest" selected>guest (por defecto)</option>
+            <option value="admin">admin</option>
+          </select>
+          <button type="button" id="btn-clear-chat" class="btn btn-ghost btn-sm">
+            Limpiar vista
+          </button>
+        </div>
+      </div>
+
+      <section id="chat-messages" class="chat-messages" aria-live="polite" aria-label="Historial de conversación">
+        <article class="msg msg-system">
+          <div class="msg-header">
+            <span class="msg-author">Sistema UCAB-RAG</span>
+          </div>
+          <div class="msg-body">
+            Bienvenido al Asistente Corporativo Documental. Realiza consultas sobre las políticas internas o sobre los documentos cargados en la base vectorial.
+          </div>
+        </article>
+      </section>
+
+      <form id="chat-form" class="chat-composer">
+        <label for="chat-input" class="visually-hidden">Mensaje para el asistente UCAB-RAG</label>
+        <textarea
+          id="chat-input"
+          name="message"
+          rows="2"
+          maxlength="8000"
+          placeholder="Escribe tu consulta sobre políticas internas o documentos indexados... (Enter envía, Shift+Enter salto de línea)"
+          required
+        ></textarea>
+        <div class="composer-actions">
+          <span class="hint-text">Rol activo: <strong id="active-role-label">guest</strong></span>
+          <button type="submit" id="btn-send" class="btn btn-primary">
+            Enviar consulta
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Columna derecha: Estado y Mantenimiento -->
+    <aside class="side-rail rail-right" aria-label="Estado y mantenimiento del laboratorio">
+      <!-- Estado de servicios -->
+      <section class="card" aria-labelledby="health-heading">
+        <div class="card-header">
+          <h2 id="health-heading">Estado de Servicios</h2>
+        </div>
+        <dl class="status-grid">
+          <div class="status-item">
+            <dt>API / Backend</dt>
+            <dd id="status-overall">—</dd>
+          </div>
+          <div class="status-item">
+            <dt>ChromaDB</dt>
+            <dd id="status-chromadb">—</dd>
+          </div>
+          <div class="status-item">
+            <dt>Ollama</dt>
+            <dd id="status-ollama">—</dd>
+          </div>
+          <div class="status-item">
+            <dt>Sesión local</dt>
+            <dd id="session-indicator" class="mono-sm">Inicializando...</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Reinicio de base vectorial -->
+      <section class="card card-danger-zone" aria-labelledby="reset-heading">
+        <div class="card-header">
+          <h2 id="reset-heading">Mantenimiento de Laboratorio</h2>
+        </div>
+        <p class="muted-text">
+          Restaura ChromaDB al estado seed inicial (<code>POST /api/reset</code>) para pruebas reproducibles.
+        </p>
+        <button type="button" id="btn-reset" class="btn btn-danger">
+          Reiniciar Base Vectorial
+        </button>
+        <div id="reset-feedback" class="feedback" role="status" aria-live="polite"></div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Librería Markdown local (sin CDN externo — entorno Docker 100% offline) -->
+  <script src="vendor/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
