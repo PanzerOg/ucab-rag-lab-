@@ -27,32 +27,8 @@
   </header>
 
   <div class="app-layout">
-    <aside class="sidebar" aria-label="Panel de control documental y estado del sistema">
-      <!-- Estado de servicios -->
-      <section class="card" aria-labelledby="health-heading">
-        <div class="card-header">
-          <h2 id="health-heading">Estado de Servicios</h2>
-        </div>
-        <dl class="status-grid">
-          <div class="status-item">
-            <dt>API / Backend</dt>
-            <dd id="status-overall">—</dd>
-          </div>
-          <div class="status-item">
-            <dt>ChromaDB</dt>
-            <dd id="status-chromadb">—</dd>
-          </div>
-          <div class="status-item">
-            <dt>Ollama</dt>
-            <dd id="status-ollama">—</dd>
-          </div>
-          <div class="status-item">
-            <dt>Sesión local</dt>
-            <dd id="session-indicator" class="mono-sm">Inicializando...</dd>
-          </div>
-        </dl>
-      </section>
-
+    <!-- Columna izquierda: Gestión Documental -->
+    <aside class="side-rail rail-left" aria-label="Gestión documental">
       <!-- Carga de documentos -->
       <section class="card" aria-labelledby="upload-heading">
         <div class="card-header">
@@ -94,23 +70,9 @@
         <div id="docs-meta" class="muted-text">Consultando base vectorial...</div>
         <ul id="documents-list" class="doc-list" aria-live="polite"></ul>
       </section>
-
-      <!-- Reinicio de base vectorial -->
-      <section class="card card-danger-zone" aria-labelledby="reset-heading">
-        <div class="card-header">
-          <h2 id="reset-heading">Mantenimiento de Laboratorio</h2>
-        </div>
-        <p class="muted-text">
-          Restaura ChromaDB al estado seed inicial (<code>POST /api/reset</code>) para pruebas reproducibles.
-        </p>
-        <button type="button" id="btn-reset" class="btn btn-danger">
-          Reiniciar Base Vectorial
-        </button>
-        <div id="reset-feedback" class="feedback" role="status" aria-live="polite"></div>
-      </section>
     </aside>
 
-    <!-- Consola de Chat RAG -->
+    <!-- Columna central: Consola de Chat RAG -->
     <main class="chat-panel" aria-label="Consola de chat RAG">
       <div class="chat-toolbar">
         <div>
@@ -160,6 +122,48 @@
         </div>
       </form>
     </main>
+
+    <!-- Columna derecha: Estado y Mantenimiento -->
+    <aside class="side-rail rail-right" aria-label="Estado y mantenimiento del laboratorio">
+      <!-- Estado de servicios -->
+      <section class="card" aria-labelledby="health-heading">
+        <div class="card-header">
+          <h2 id="health-heading">Estado de Servicios</h2>
+        </div>
+        <dl class="status-grid">
+          <div class="status-item">
+            <dt>API / Backend</dt>
+            <dd id="status-overall">—</dd>
+          </div>
+          <div class="status-item">
+            <dt>ChromaDB</dt>
+            <dd id="status-chromadb">—</dd>
+          </div>
+          <div class="status-item">
+            <dt>Ollama</dt>
+            <dd id="status-ollama">—</dd>
+          </div>
+          <div class="status-item">
+            <dt>Sesión local</dt>
+            <dd id="session-indicator" class="mono-sm">Inicializando...</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Reinicio de base vectorial -->
+      <section class="card card-danger-zone" aria-labelledby="reset-heading">
+        <div class="card-header">
+          <h2 id="reset-heading">Mantenimiento de Laboratorio</h2>
+        </div>
+        <p class="muted-text">
+          Restaura ChromaDB al estado seed inicial (<code>POST /api/reset</code>) para pruebas reproducibles.
+        </p>
+        <button type="button" id="btn-reset" class="btn btn-danger">
+          Reiniciar Base Vectorial
+        </button>
+        <div id="reset-feedback" class="feedback" role="status" aria-live="polite"></div>
+      </section>
+    </aside>
   </div>
 
   <!-- Librería Markdown local (sin CDN externo — entorno Docker 100% offline) -->
